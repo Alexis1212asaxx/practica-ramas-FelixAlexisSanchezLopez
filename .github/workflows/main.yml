@@ -1,21 +1,23 @@
-name: VideoTutorialesPipelineTest
+name: Build 
 
-on: [push]
-
+on: 
+  push:
+    branches: [main]
+  pull_request: 
+    types: [opened, synchronize, reopened]
+    
 jobs:
-  build:
+  sonarqube:
+    name: SonarQube
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v1
-        name: Check out project
+        with:
+          fetch-depth: 0
 
-      - name: Run a one-line script
-        run: echo VideoTutoriales Android!
-
-      - name: Run a multi-line script
-        run: |
-          echo VideoTutoriales Android Multiline
-          time
-          touch VideoTutorialesAndroid.txt
-          ls -la
+      - name: SonarQube Scan 
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN} }
+          
